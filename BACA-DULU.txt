@@ -1,0 +1,37 @@
+GDPM VISITOR - VERSI SERVER
+
+Kebutuhan: PHP 8.1 atau lebih baru, dengan pdo_sqlite atau pdo_mysql, dan mbstring.
+
+PASANG DI XAMPP
+1. Salin folder gdpm-visitor ke C:\xampp\htdocs
+2. Jalankan Apache dari XAMPP Control Panel.
+3. Di komputer itu buka http://localhost/gdpm-visitor
+4. Buat akun administrator pertama. Lakukan langsung setelah dipasang,
+   karena siapa pun yang lebih dulu membuka halaman bisa membuatnya.
+5. Buka menu Akun, lalu buat akun untuk tiap petugas.
+6. Dari komputer lain di jaringan yang sama buka
+   http://ALAMAT-IP-SERVER/gdpm-visitor
+
+PASANG DI HOSTING
+Unggah isi folder ke public_html, pastikan folder data bisa ditulis,
+aktifkan HTTPS, lalu lanjut dari langkah 4.
+
+HAK AKSES
+Administrator : semua menu, akun, hapus data
+Security      : daftar truk, scan keluar, ubah data, monitor, TV
+Admin gudang  : scan surat jalan, laporan, monitor, TV
+Operator      : scan start dan finish, monitor, TV
+Layar TV      : monitor dan TV saja, login bertahan 30 hari
+Selain Layar TV, login berlaku 12 jam.
+
+PENGATURAN
+Zona waktu dan database MySQL ada di config.php. Bawaannya SQLite.
+
+CADANGKAN DATA
+SQLite: hentikan Apache, lalu salin folder data. MySQL: ekspor database.
+
+LUPA SANDI ADMINISTRATOR
+Di komputer server jalankan: php reset-sandi.php username
+
+NGINX
+Nginx tidak membaca .htaccess. Tutup akses ke folder data di pengaturannya.

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>GDPM Visitor Central Warehouse 2</title>
+<meta name="theme-color" content="#b5121f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d3122a'/%3E%3Cpath d='M8 20h30v24H8z' fill='%23fff'/%3E%3Cpath d='M41 27h9l6 9v8H41z' fill='%23ffc21a'/%3E%3Cpath d='M13 25v13M18 25v13M22 25v13M28 25v13M33 25v13' stroke='%2322090d' stroke-width='2.5'/%3E%3Ccircle cx='18' cy='47' r='6' fill='%2322090d'/%3E%3Ccircle cx='46' cy='47' r='6' fill='%2322090d'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=16">
+</head>
+<body class="luar">
+
+<main id="login">
+  <div id="depan"><canvas id="lorong" aria-hidden="true"></canvas>
+    <div class="bawah"><h1><span><b>GDPM</b> Visitor</span><em>Central Warehouse 2</em></h1>
+    <p id="moto"><strong>Truck &amp; Dock Management System</strong>Pantau pergerakan setiap truk secara real-time, dari gerbang masuk, area dock, hingga keluar gudang.</p></div>
+  </div>
+  <form id="flogin">
+    <h2 id="ljudul">Selamat datang</h2><p id="lket">Masuk dengan akun petugas.</p>
+    <div id="lnama" hidden><label for="mnama">Nama lengkap</label><input id="mnama" maxlength="60" autocomplete="name"></div>
+    <div><label for="muser">NIK</label><input id="muser" maxlength="40" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+    <div class="psandi">
+    <div><label for="msandi">Kata sandi</label><div class="intip"><input type="password" id="msandi" autocomplete="current-password" required><button type="button" id="blihat" aria-controls="msandi" aria-pressed="false">Lihat</button></div></div>
+    <div id="lulang" hidden><label for="mulang">Ulangi kata sandi</label><input type="password" id="mulang" autocomplete="new-password"></div>
+    </div>
+    <button class="go" id="bmasuk">Masuk</button><div id="lmasuk" role="alert"></div>
+  </form>
+</main>
+
+
+<header class="band">
+  <div class="top"><h1 class="merek"><span><b>GDPM</b> Visitor</span> <em>Central Warehouse 2</em></h1><span id="sync" role="status">Menghubungkan data…</span><span id="siapa"></span><span class="usr"><button id="bsandi">Ganti sandi</button><button id="bkeluar">Keluar</button></span></div>
+  <nav aria-label="Pos kerja"><a href="#security"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg>Security</a><a href="#admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></svg>Admin gudang</a><a href="#operator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3M8 8v8M12 8v8M16 8v8"/></svg>Operator</a><a href="#monitor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a1.500 1.500 0 1 0 0-3M17 19a1.500 1.500 0 1 0 0-3"/></svg>Monitor</a><a href="#tv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v12H3zM8 21h8"/></svg>Layar TV</a><a href="#laporan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Laporan</a><a href="#akun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Akun</a></nav>
+</header>
+
+<div id="sub" role="group" aria-label="Pilih kegiatan"><button type="button" data-sub="masuk" aria-pressed="true">Truk masuk</button><button type="button" data-sub="keluar" aria-pressed="false">Truk keluar</button></div>
+<section class="band" id="reg">
+  <div>
+    <h2>Daftarkan truk masuk</h2>
+    <form class="f" id="freg" autocomplete="off">
+      <div><label for="nopol">Nomor polisi</label><input id="nopol" maxlength="14" placeholder="B 1234 XYZ" required></div>
+      <fieldset><legend>Tujuan</legend><div class="pick">
+        <label><input type="radio" name="tujuan" id="tbongkar" value="Bongkar" required><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v6h16v-6M12 15V4M8 8l4-4 4 4"/></svg>Bongkar</label>
+        <label><input type="radio" name="tujuan" id="tmuat" value="Muat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v6h16v-6M12 4v11M8 11l4 4 4-4"/></svg>Muat</label></div></fieldset>
+      <div class="two"><div><label for="sopir">Nama sopir</label><input id="sopir" maxlength="60" required></div>
+      <div><label for="usaha">Ekspedisi</label><input id="usaha" maxlength="60" required></div></div>
+      <button class="go" id="breg">Catat masuk dan buat barcode</button>
+    </form>
+    <div id="regmsg" role="alert"></div>
+  </div>
+  <div class="dock">
+    <div class="tick" id="tick"><strong>Label barcode</strong><span>Muncul di sini setelah truk didaftarkan.</span></div>
+    <div class="row"><button class="go" id="bcetak" hidden>Cetak label</button><button id="blabel" hidden>Unduh PDF</button><button id="blanjut" hidden>Daftarkan truk berikutnya</button></div>
+  </div>
+</section>
+
+<section class="band" id="pos"><div class="in">
+  <div>
+    <h2 id="post">Scan truk keluar</h2><p class="soft" id="posd"></p>
+    <form id="fscan" autocomplete="off">
+      <div><label for="kode">Kode barcode</label><input id="kode" maxlength="20" placeholder="Scan atau ketik kode" required></div>
+      <div class="row"><button class="go">Catat waktu</button><button type="button" id="bcam">Scan dengan kamera</button><label class="btn" for="foto">Foto barcode</label><input type="file" id="foto" accept="image/*" capture="environment" hidden></div>
+    </form>
+    <div id="cam"></div><div id="scanmsg" role="alert"></div>
+  </div>
+  <div><h3 id="qt">Menunggu di pos ini</h3><ul class="q" id="queue"></ul></div>
+</div></section>
+
+<section id="tv" hidden aria-label="Layar TV">
+  <div class="tvh"><div><h2 id="tvt">GDPM VISITOR</h2><span id="tvw">Central Warehouse 2</span></div><div class="tvn" id="tvn"></div><div class="tvk"><b id="tvj"></b><span id="tvd"></span></div></div>
+  <div class="tvb" id="tvb"></div>
+  <div class="tvf"><span id="tvu" role="status">Menunggu data…</span><div class="bar"><i id="tvi"></i></div><button id="tvsuara" hidden>Aktifkan suara panggilan</button>
+    <div id="tvctl"><a href="#tv">Semua</a><a href="#tv-bongkar">Bongkar</a><a href="#tv-muat">Muat</a><button id="tvfs">Layar penuh</button><a href="#monitor">Tutup</a></div></div>
+  <div id="call" role="alert" hidden><p>Panggilan sopir</p><b id="cplat"></b><strong id="csopir"></strong><span id="cusaha"></span><em id="cmenuju"></em></div>
+</section>
+
+<section class="band" id="mon" hidden>
+  <h2>Truk di dalam gudang</h2>
+  <div class="kpi" id="kpi"></div>
+  <div id="trks"></div>
+</section>
+
+<section class="band" id="lap" hidden>
+  <h2>Laporan waktu</h2>
+  <form id="ff" autocomplete="off">
+    <div><label for="d1">Dari tanggal</label><input type="date" id="d1"></div><div><label for="d2">Sampai tanggal</label><input type="date" id="d2"></div>
+    <div><label for="ftuj">Tujuan</label><select id="ftuj"><option value="">Semua</option><option>Bongkar</option><option>Muat</option></select></div>
+    <div><label for="fcari">Cari</label><input type="search" id="fcari" placeholder="Nopol, sopir, ekspedisi"></div>
+  </form>
+  <h3>Rata-rata lama tiap tahap</h3><div class="seg" id="seg"></div>
+  <div class="head"><h3 id="ltitle">Kunjungan</h3><button id="bcsv" hidden>Unduh CSV untuk Excel</button></div>
+  <p class="soft" id="lmsg" role="status"></p>
+  <table class="stack"><thead id="lh"></thead><tbody id="lb"></tbody></table>
+</section>
+
+<section class="band" id="akun" hidden><div class="in">
+  <div><h2 id="ajudul">Buat akun petugas</h2>
+    <form class="f" id="fakun" autocomplete="off">
+      <div><label for="anama">Nama petugas</label><input id="anama" maxlength="60" required></div>
+      <div><label for="auser">NIK</label><input id="auser" maxlength="40" autocapitalize="none" spellcheck="false" required></div>
+      <div><label for="aperan">Akses</label><select id="aperan"><option value="security">Security</option><option value="operator">Operator</option><option value="admin">Admin (semua menu)</option></select></div>
+      <div><label for="asandi" id="lasandi">Kata sandi (minimal 8 karakter)</label><input type="password" id="asandi" autocomplete="new-password"></div>
+      <div id="wstatus" hidden><label for="aaktif">Status</label><select id="aaktif"><option value="1">Aktif</option><option value="0">Nonaktif, tidak bisa masuk</option></select></div>
+      <div class="row"><button class="go" id="bakun">Buat akun</button><button type="button" id="bbatal" hidden>Batal ubah</button></div>
+    </form><div id="amsg" role="alert"></div></div>
+  <div><h3>Daftar akun</h3><ul class="q" id="alist"></ul></div>
+</div></section>
+
+<dialog id="dsandi" aria-labelledby="sjudul"><h3 id="sjudul">Ganti kata sandi</h3>
+  <form class="f" id="fsandi"><div><label for="slama">Kata sandi lama</label><input type="password" id="slama" autocomplete="current-password" required></div>
+  <div><label for="sbaru">Kata sandi baru (minimal 8 karakter)</label><input type="password" id="sbaru" autocomplete="new-password" minlength="8" required></div>
+  <div class="row"><button class="go">Simpan</button><button type="button" id="stutup">Tutup</button></div></form><div id="smsg" role="alert"></div></dialog>
+
+<dialog id="dpg" aria-labelledby="pjudul"><h3 id="pjudul">Panggil sopir</h3>
+  <div class="pgk"><span class="plate" id="pplat"></span><span id="porang"></span></div>
+  <form class="f" id="fpg" autocomplete="off">
+    <fieldset><legend>Diminta menuju</legend><div class="pick tiga">
+      <label><input type="radio" name="menuju" id="mj1" value="Admin gudang">Admin gudang</label>
+      <label><input type="radio" name="menuju" id="mj2" value="Dock">Dock</label>
+      <label><input type="radio" name="menuju" id="mj3" value="Pos security">Pos security</label></div></fieldset>
+    <div id="wdock"><label for="pdock">Nomor dock (boleh kosong)</label><input id="pdock" maxlength="10"></div>
+    <label class="cek"><input type="checkbox" id="psuara">Bunyikan juga di perangkat ini</label>
+    <div class="row"><button class="go" id="bpg">Panggil sekarang</button><button type="button" id="ptutup">Tutup</button></div>
+  </form><div id="pmsg" role="alert"></div></dialog>
+
+<dialog id="dwaktu" aria-labelledby="wjudul"><h3 id="wjudul">Edit waktu</h3>
+  <div class="pgk"><span class="plate" id="wplat"></span><span id="worang"></span></div>
+  <form class="f" id="fwaktu" autocomplete="off">
+    <div class="two" id="wisi"></div>
+    <p class="soft" id="wket"></p>
+    <div><label for="walasan">Alasan perubahan</label><textarea id="walasan" rows="2" minlength="5" maxlength="200" placeholder="Contoh: lupa scan saat bongkar selesai" required></textarea></div>
+    <div class="row"><button class="go" id="bwaktu">Simpan waktu</button><button type="button" id="wtutup">Tutup</button></div>
+  </form><div id="wmsg" role="alert"></div><div id="wriw" hidden></div></dialog>
+
+<div id="cetak" aria-hidden="true"></div>
+
+<dialog id="dlg" aria-labelledby="dt"><h3 id="dt"></h3><p class="soft" id="dk"></p><dl id="dd"></dl>
+  <form class="f" id="fed" autocomplete="off"><div class="two"><div><label for="enopol">Nomor polisi</label><input id="enopol" maxlength="14" required></div>
+  <div><label for="etuj">Tujuan</label><select id="etuj"><option>Bongkar</option><option>Muat</option></select></div>
+  <div><label for="esopir">Nama sopir</label><input id="esopir" maxlength="60" required></div><div><label for="eusaha">Ekspedisi</label><input id="eusaha" maxlength="60" required></div></div>
+  <div class="row"><button class="go">Simpan perubahan</button><button type="button" id="dpanggil">Panggil sopir</button><button type="button" id="dcetak">Cetak label</button><button type="button" id="dlabel">Unduh PDF</button><button type="button" id="dwkt">Edit waktu</button><button type="button" id="dnext"></button><button type="button" id="ddel">Hapus data</button><button type="button" id="dx">Tutup</button></div></form>
+  <div id="dmsg" role="alert"></div><div id="driw" hidden></div>
+</dialog>
+
+<script src="lib/JsBarcode.code128.min.js"></script>
+<script src="app.js?v=16"></script>
+</body>
+</html>
